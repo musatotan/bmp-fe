@@ -42,33 +42,56 @@ bmp-fe/
 
 ## Roadmap
 
-### Phase 1: Foundation ✅
+### ✅ Phase 1: Foundation (COMPLETED)
 
-- [x] Project setup with Next.js 15
-- [x] TypeScript configuration
-- [x] Tailwind CSS 4 integration
-- [x] Font system (Open Sans + Anton)
+- [x] ~~Project setup with Next.js 15~~
+- [x] ~~TypeScript configuration~~
+- [x] ~~Tailwind CSS 4 integration~~
+- [x] ~~Install Open Sans font~~
+- [x] ~~Install Anton font~~
+- [x] ~~Configure font variables~~
+- [x] ~~Setup font loading optimization~~
+- [x] ~~Brand colors definition (5 exact colors from Figma)~~
+- [x] ~~CSS variables + Tailwind theme integration~~
+- [x] ~~Button base styles with variants (primary/secondary)~~
+- [x] ~~Button states (default/hover/active)~~
 
-### Phase 2: Design System 🚧
+### 🚧 Phase 2: UI Components (IN PROGRESS)
 
-- [ ] Color palette definition
-- [ ] Component library setup
-- [ ] Typography system
-- [ ] Design tokens
+#### Completed:
 
-### Phase 3: Registration Flow
+- [x] ~~Design system foundation (colors, fonts, spacing)~~
+- [x] ~~Button CSS styling with data-variant system~~
+- [x] ~~Input base styles with focus/error states~~
+
+#### To Do:
+
+- [ ] **Button React Component** (convert CSS to reusable component)
+- [ ] **Input React Component** (with error/success states + icons)
+- [ ] **Form Component** (wrapper with validation)
+- [ ] **Layout Components** (Header, Container)
+- [ ] **Card Components** (for registration steps)
+- [ ] **Icon System** (SVG components from public/icons)
+
+### 📋 Phase 3: Registration Flow
 
 - [ ] Multi-step form design
-- [ ] Form validation
-- [ ] API integration
-- [ ] Success/error states
+- [ ] Form validation with Zod
+- [ ] React Hook Form integration
+- [ ] API endpoints (/api/submissions)
+- [ ] Success/error handling
+- [ ] Progress indicator
+- [ ] Form persistence (localStorage)
 
-### Phase 4: Polish
+### 🎨 Phase 4: Polish & Testing
 
 - [ ] Animations & transitions
-- [ ] Responsive design
+- [ ] Responsive design (mobile-first)
 - [ ] Performance optimization
-- [ ] Testing
+- [ ] Unit tests (React Testing Library)
+- [ ] E2E tests (Cypress)
+- [ ] Accessibility audit
+- [ ] SEO optimization
 
 ## Development
 
@@ -80,4 +103,23 @@ npm run lint   # Run linting
 
 ## Recent Updates
 
-_We'll track progress here as we build._
+### ✅ **Completed - Phase 1 Foundation**
+
+- **Font System**: Next.js Google Fonts optimization with Open Sans + Anton
+- **Design System**: 5 exact brand colors from Figma (#FF733C, #32BE50, #5A698C, #1B1B1B, #FFFFFF)
+- **Tailwind Integration**: CSS variables + @theme inline for critical CSS
+- **Button Styles**: Complete variant system (primary/secondary) with hover/active states
+- **Input Styles**: Base styling with focus states and ring effects
+
+### 🚧 **Current Work - Phase 2 Components**
+
+- **Next Up**: Convert CSS button styles to React Button component
+- **Input Component**: Add error/success states with SVG icons from public/icons
+- **Design Approach**: React components > CSS-only styling for better maintainability
+
+### 🎯 **Architecture Decisions Made**
+
+- **Styling Strategy**: Tailwind utilities + CSS variables (not pure CSS variables)
+- **Component Pattern**: data-variant attributes for state management
+- **Font Loading**: Next.js built-in optimization (no separate tailwind.config needed)
+- **Color System**: CSS variables for JS access + Tailwind classes for components

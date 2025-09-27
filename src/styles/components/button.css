@@ -1,0 +1,28 @@
+/* Button Component Styles */
+@layer components {
+  /* Button - Single Variant (Green) */
+  button {
+    /* Base Styles */
+    @apply font-sans tracking-wide rounded-full border px-6 py-3;
+    @apply cursor-pointer inline-flex items-center justify-center gap-2;
+    @apply transition-colors duration-300;
+
+    /* Default: Green background + black text */
+    @apply bg-brand-green text-brand-black border-brand-green;
+  }
+
+  /* Hover: Text becomes white */
+  button:hover:not(:disabled) {
+    @apply text-brand-white;
+  }
+
+  /* Active: Black background + white text */
+  button:active:not(:disabled) {
+    @apply bg-brand-black text-brand-white border-brand-black;
+  }
+
+  /* Disabled: Gray appearance */
+  button:disabled {
+    @apply bg-gray-400 text-gray-600 border-gray-400 cursor-not-allowed;
+  }
+}
