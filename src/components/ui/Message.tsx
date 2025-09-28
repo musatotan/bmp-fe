@@ -3,12 +3,11 @@
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
-import { AlertCircle, CheckCircle, Info, type LucideIcon } from "lucide-react";
 
-// Message variants using CVA
+// Message variants using CVA - simplified without icons
 const messageVariants = cva(
   // Base styles
-  "text-sm flex items-center gap-2",
+  "text-sm",
   {
     variants: {
       variant: {
@@ -35,22 +34,10 @@ interface MessageProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof messageVariants> {
   children: React.ReactNode;
-  icon?: LucideIcon | boolean;
 }
 
-const defaultIcons: Record<string, LucideIcon> = {
-  error: AlertCircle,
-  success: CheckCircle,
-  warning: AlertCircle,
-  info: Info,
-};
-
 export const Message = React.forwardRef<HTMLDivElement, MessageProps>(
-  ({ children, className, variant, size, icon, ...props }, ref) => {
-    const showIcon = icon !== false;
-    const IconComponent =
-      typeof icon === "function" ? icon : variant && defaultIcons[variant];
-
+  ({ children, className, variant, size, ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -58,13 +45,7 @@ export const Message = React.forwardRef<HTMLDivElement, MessageProps>(
         role={variant === "error" ? "alert" : undefined}
         {...props}
       >
-        {showIcon && IconComponent && (
-          <IconComponent
-            size={size === "sm" ? 14 : size === "lg" ? 18 : 16}
-            className="flex-shrink-0"
-          />
-        )}
-        <span>{children}</span>
+        {children}
       </div>
     );
   }

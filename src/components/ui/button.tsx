@@ -3,6 +3,7 @@
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
+import { Loader2 } from "lucide-react";
 
 // Button variants using CVA - scalable and maintainable
 const buttonVariants = cva(
@@ -37,21 +38,28 @@ interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   children: React.ReactNode;
+  loading?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ children, className, variant, size, disabled, ...props }, ref) => {
+  (
+    { children, className, variant, size, disabled, loading, ...props },
+    ref
+  ) => {
+    const isDisabled = disabled || loading;
+
     return (
       <button
         ref={ref}
         className={twMerge(
           buttonVariants({ variant, size, className }),
-          disabled &&
+          isDisabled &&
             "bg-gray-400 text-gray-600 border-gray-400 hover:bg-gray-400 hover:text-gray-600 active:bg-gray-400 active:text-gray-600"
         )}
-        disabled={disabled}
+        disabled={isDisabled}
         {...props}
       >
+        {loading && <Loader2 size={16} className="animate-spin" />}
         {children}
       </button>
     );

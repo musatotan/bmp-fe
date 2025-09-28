@@ -5,6 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
 import { Check, Plus, AlertCircle } from "lucide-react";
 
+// Icon size constants for consistency
+const ICON_SIZES = {
+  sm: 14,
+  md: 16,
+  lg: 18,
+} as const;
+
+// Helper function for variant resolution - reusable pattern
+const resolveCheckboxVariant = (
+  error?: boolean,
+  checked?: boolean,
+  defaultVariant?: "default" | "selected" | "error" | null
+): "default" | "selected" | "error" => {
+  if (error) return "error";
+  if (checked) return "selected";
+  return (defaultVariant as "default" | "selected" | "error") || "default";
+};
+
 // CheckboxButton variants using CVA - Following Figma Design
 const checkboxButtonVariants = cva(
   // Base styles - matching Figma design exactly
@@ -13,7 +31,7 @@ const checkboxButtonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand-white border-gray-300 text-brand-black hover:bg-gray-50",
+          "bg-brand-white border-brand-black text-brand-black hover:bg-gray-50",
         selected: "bg-brand-black border-brand-black text-brand-white",
         error: "bg-brand-white border-red-500 text-red-500",
       },
@@ -63,11 +81,7 @@ export const CheckboxButton = React.forwardRef<
 
     // Auto-determine variant based on checked or defaultChecked
     const isChecked = checked ?? props.defaultChecked;
-    const resolvedVariant = error
-      ? "error"
-      : isChecked
-      ? "selected"
-      : variant || "default";
+    const resolvedVariant = resolveCheckboxVariant(error, isChecked, variant);
 
     // Handle change events
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -78,7 +92,7 @@ export const CheckboxButton = React.forwardRef<
 
     // Determine which icon to show - matching Figma exactly
     const getIcon = () => {
-      const iconSize = size === "sm" ? 14 : size === "lg" ? 18 : 16;
+      const iconSize = ICON_SIZES[size || "md"];
 
       if (error)
         return <AlertCircle size={iconSize} className="text-current" />;

@@ -19,7 +19,7 @@ export default function RootLayout({
         className={`${openSans.variable} ${bebasNeue.variable} antialiased overflow-x-hidden`}
       >
         <NavHeader />
-        <main className="pt-40 relative z-10">{children}</main>
+        <main className="relative z-10">{children}</main>
       </body>
     </html>
   );

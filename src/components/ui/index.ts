@@ -5,3 +5,4 @@ export { Label } from "./Label";
 export { Message } from "./Message";
 export { Select } from "./Select";
 export { default as Logo } from "./Logo";
+export { FormField } from "./FormField";

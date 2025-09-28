@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { AlertCircle, Check, type LucideIcon } from "lucide-react";
+import React from "react";
 import { twMerge } from "tailwind-merge";
-import { Check, AlertCircle, type LucideIcon } from "lucide-react";
 import { Label } from "./Label";
 import { Message } from "./Message";
 
@@ -15,7 +15,7 @@ const inputVariants = cva(
     variants: {
       variant: {
         default:
-          "border-brand-black focus:border-brand-green focus:ring-2 focus:ring-brand-green/20",
+          "border-brand-black/60 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20",
         error: "border-red-500 ring-2 ring-red-500/20",
         success: "border-brand-green ring-2 ring-brand-green/20",
       },
@@ -94,7 +94,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
         {/* Description */}
         {description && (
-          <Message variant="helper" size={size} icon={false} id={descriptionId}>
+          <Message variant="helper" size={size} id={descriptionId}>
             {description}
           </Message>
         )}
@@ -142,7 +142,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {helperText && !error && !success && (
-          <Message variant="helper" size={size} icon={false}>
+          <Message variant="helper" size={size}>
             {helperText}
           </Message>
         )}

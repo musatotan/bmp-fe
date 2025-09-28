@@ -8,7 +8,7 @@ import { type LucideIcon } from "lucide-react";
 // Label variants using CVA
 const labelVariants = cva(
   // Base styles
-  "font-semibold text-brand-black",
+  "font-bold text-brand-black",
   {
     variants: {
       size: {
