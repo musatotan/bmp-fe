@@ -22,17 +22,27 @@ bmp-fe/
 │   │   ├── favicon.ico
 │   │   ├── globals.css     # Global styles & Tailwind
 │   │   ├── layout.tsx      # Root layout
-│   │   └── page.tsx        # Home page
+│   │   ├── page.tsx        # Home page
+│   │   └── register/       # Registration page
+│   │       └── page.tsx    # Registration form
 │   ├── components/
-│   │   ├── ui/            # Reusable UI components
+│   │   ├── ui/            # Reusable UI components (Button, Input, Select, etc.)
 │   │   └── features/      # Feature-specific components
+│   │       └── register-form/  # Modular registration form
+│   │           ├── RegisterForm.tsx
+│   │           ├── RegisterFormRenderer.tsx
+│   │           ├── ServicesSelection.tsx
+│   │           ├── register-form.schema.ts    # Zod validation
+│   │           ├── register-form.types.ts     # TypeScript definitions
+│   │           ├── register-form.config.ts    # Field configurations
+│   │           └── index.ts                   # Barrel exports
 │   ├── api/
-│   │   └── submissions/   # Registration API endpoints
+│   │   └── submissions/   # Registration API endpoints (TODO)
 │   ├── lib/
 │   │   └── fonts.ts       # Font configurations (Open Sans + Anton)
 │   └── __tests__/
-│       ├── components/    # Component unit tests
-│       └── e2e/          # Cypress E2E tests
+│       ├── components/    # Component unit tests (TODO)
+│       └── e2e/          # Cypress E2E tests (TODO)
 ├── eslint.config.mjs      # ESLint configuration
 ├── next.config.ts         # Next.js configuration
 ├── postcss.config.mjs     # PostCSS configuration
@@ -56,40 +66,48 @@ bmp-fe/
 - [x] ~~Button base styles with variants (primary/secondary)~~
 - [x] ~~Button states (default/hover/active)~~
 
-### 🚧 Phase 2: UI Components (IN PROGRESS)
+### Phase 2: UI Components (COMPLETED)
 
 #### Completed:
 
 - [x] ~~Design system foundation (colors, fonts, spacing)~~
 - [x] ~~Button CSS styling with data-variant system~~
 - [x] ~~Input base styles with focus/error states~~
+- [x] ~~Button React Component (CVA-based with variants)~~
+- [x] ~~Input React Component (with validation states + icons)~~
+- [x] ~~Select Component (autocomplete with keyboard navigation)~~
+- [x] ~~CheckboxButton Component (custom design with error states)~~
+- [x] ~~FormField Component (unified wrapper with validation)~~
+- [x] ~~Label Component (with icon support)~~
+- [x] ~~Message Component (error/success states)~~
+
+### Phase 3: Registration Flow (PARTIALLY COMPLETED)
+
+#### Completed:
+
+- [x] ~~Form validation with Zod (all business rules implemented)~~
+- [x] ~~React Hook Form integration~~
+- [x] ~~Registration form page (/register)~~
+- [x] ~~Complete validation rules (name, company, mobile, email, postcode, services)~~
+- [x] ~~Real-time validation (onBlur + onSubmit)~~
+- [x] ~~Error handling and visual feedback~~
+- [x] ~~Modular form architecture (SOLID/DRY principles)~~
 
 #### To Do:
 
-- [ ] **Button React Component** (convert CSS to reusable component)
-- [ ] **Input React Component** (with error/success states + icons)
-- [ ] **Form Component** (wrapper with validation)
-- [ ] **Layout Components** (Header, Container)
-- [ ] **Card Components** (for registration steps)
-- [ ] **Icon System** (SVG components from public/icons)
-
-### 📋 Phase 3: Registration Flow
-
-- [ ] Multi-step form design
-- [ ] Form validation with Zod
-- [ ] React Hook Form integration
 - [ ] API endpoints (/api/submissions)
-- [ ] Success/error handling
-- [ ] Progress indicator
+- [ ] Success/error handling for form submission
 - [ ] Form persistence (localStorage)
+- [ ] Submissions list page
+- [ ] Company search functionality
 
-### 🎨 Phase 4: Polish & Testing
+### Phase 4: Polish & Testing
 
 - [ ] Animations & transitions
-- [ ] Responsive design (mobile-first)
+- [ ] Responsive design review (mobile/desktop compliance)
 - [ ] Performance optimization
-- [ ] Unit tests (React Testing Library)
-- [ ] E2E tests (Cypress)
+- [ ] Unit tests (React Testing Library - min 20% coverage)
+- [ ] E2E tests (Cypress - complete registration flow)
 - [ ] Accessibility audit
 - [ ] SEO optimization
 
@@ -111,15 +129,25 @@ npm run lint   # Run linting
 - **Button Styles**: Complete variant system (primary/secondary) with hover/active states
 - **Input Styles**: Base styling with focus states and ring effects
 
-### 🚧 **Current Work - Phase 2 Components**
+### **Completed - Registration Form System**
 
-- **Next Up**: Convert CSS button styles to React Button component
-- **Input Component**: Add error/success states with SVG icons from public/icons
-- **Design Approach**: React components > CSS-only styling for better maintainability
+- **Complete Form Implementation**: Registration page with all validation rules
+- **Advanced UI Components**: Select with autocomplete, CheckboxButton with error states
+- **Modular Architecture**: Feature-based organization with SOLID/DRY principles
+- **Validation System**: Zod schema with React Hook Form integration
+- **Real-time Feedback**: Dynamic error states and smooth UX interactions
 
-### 🎯 **Architecture Decisions Made**
+### **Current Priority - API & Backend**
 
-- **Styling Strategy**: Tailwind utilities + CSS variables (not pure CSS variables)
-- **Component Pattern**: data-variant attributes for state management
-- **Font Loading**: Next.js built-in optimization (no separate tailwind.config needed)
-- **Color System**: CSS variables for JS access + Tailwind classes for components
+- **Next Up**: POST /api/submissions endpoint for form data
+- **Following**: GET /api/submissions for submissions list
+- **Data Storage**: Local JSON file persistence (no database required)
+- **Integration**: Connect form submission to backend API
+
+### **Architecture Decisions Made**
+
+- **Component Strategy**: CVA (Class Variance Authority) for type-safe styling
+- **Form Pattern**: Uncontrolled components with React Hook Form
+- **Validation Approach**: Schema-first with Zod driving TypeScript types
+- **Code Organization**: Modular features with barrel exports
+- **Error Handling**: Real-time validation with visual feedback
