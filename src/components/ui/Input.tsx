@@ -1,7 +1,11 @@
+"use client";
+
 import React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
 import { Check, AlertCircle, type LucideIcon } from "lucide-react";
+import { Label } from "./Label";
+import { Message } from "./Message";
 
 // Input variants using CVA - Professional Design System
 const inputVariants = cva(
@@ -37,22 +41,26 @@ interface InputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
     VariantProps<typeof inputVariants> {
   label?: string;
+  labelIcon?: LucideIcon;
+  description?: string;
   error?: string;
   success?: boolean;
+  successMessage?: string;
+  helperText?: string;
   icon?: LucideIcon;
-  preContent?: React.ReactNode;
-  postContent?: React.ReactNode;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {
       label,
+      labelIcon,
+      description,
       error,
       success,
+      successMessage,
+      helperText,
       icon,
-      preContent,
-      postContent,
       className,
       variant,
       size,
@@ -63,6 +71,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ) => {
     const inputId = React.useId();
     const errorId = error ? `${inputId}-error` : undefined;
+    const descriptionId = description ? `${inputId}-description` : undefined;
 
     // Auto-determine variant and hasIcon
     const resolvedVariant = error
@@ -78,24 +87,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div className={twMerge("space-y-2", className)}>
         {/* Label with optional icon */}
         {label && (
-          <div className="flex items-center gap-2">
-            {icon &&
-              React.createElement(icon, {
-                size: 20,
-                className: "text-brand-orange",
-              })}
-            <label
-              htmlFor={inputId}
-              className="text-base font-semibold text-brand-black"
-            >
-              {label}
-            </label>
-          </div>
+          <Label htmlFor={inputId} icon={labelIcon} size={size}>
+            {label}
+          </Label>
         )}
 
-        {/* Pre-content (helper text) */}
-        {preContent && (
-          <div className="text-sm text-gray-600">{preContent}</div>
+        {/* Description */}
+        {description && (
+          <Message variant="helper" size={size} icon={false} id={descriptionId}>
+            {description}
+          </Message>
         )}
 
         {/* Input with variants */}
@@ -108,7 +109,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               size,
               hasIcon: Boolean(resolvedHasIcon),
             })}
-            aria-describedby={errorId}
+            aria-describedby={[errorId, descriptionId]
+              .filter(Boolean)
+              .join(" ")}
             aria-invalid={error ? "true" : "false"}
             {...props}
           />
@@ -125,14 +128,24 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
 
-        {/* Error message or post content */}
-        {error ? (
-          <div className="text-sm text-red-500" id={errorId} role="alert">
+        {/* Messages */}
+        {error && (
+          <Message variant="error" size={size} id={errorId}>
             {error}
-          </div>
-        ) : postContent ? (
-          <div className="text-sm text-gray-600">{postContent}</div>
-        ) : null}
+          </Message>
+        )}
+
+        {success && successMessage && (
+          <Message variant="success" size={size}>
+            {successMessage}
+          </Message>
+        )}
+
+        {helperText && !error && !success && (
+          <Message variant="helper" size={size} icon={false}>
+            {helperText}
+          </Message>
+        )}
       </div>
     );
   }

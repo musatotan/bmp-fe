@@ -6,7 +6,7 @@ import Image from "next/image";
 export type LogoSize = "sm" | "md" | "lg" | "xl" | "full";
 
 interface LogoProps {
-  size?: LogoSize;
+  size?: LogoSize | number;
   className?: string;
   priority?: boolean;
 }
@@ -14,21 +14,25 @@ interface LogoProps {
 // Logo size mapping (maintaining aspect ratio 111:28)
 const logoSizes: Record<LogoSize, { width: number; height: number }> = {
   sm: { width: 84, height: 21 }, // 75% of original
-  md: { width: 111, height: 28 }, // Original size
-  lg: { width: 166, height: 42 }, // 150% of original
+  md: { width: 121, height: 30 }, // Original size
+  lg: { width: 146, height: 37 }, // 150% of original
   xl: { width: 222, height: 56 }, // 200% of original
   full: { width: 0, height: 0 }, // Full width/height via CSS
 };
 
-export const Logo: React.FC<LogoProps> = ({
+export const Logo: React.FC<LogoProps & { size?: LogoSize | number }> = ({
   size = "md",
   className,
   priority = false,
   ...props
 }) => {
-  const { width, height } = logoSizes[size];
+  let width: number, height: number;
 
-  if (size === "full") {
+  if (typeof size === "number") {
+    // Calculate width based on aspect ratio (111:28)
+    height = size;
+    width = Math.round((height * 111) / 28);
+  } else if (size === "full") {
     return (
       <div className={clsx("relative", className)} {...props}>
         <Image
@@ -40,6 +44,10 @@ export const Logo: React.FC<LogoProps> = ({
         />
       </div>
     );
+  } else {
+    const dimensions = logoSizes[size];
+    width = dimensions.width;
+    height = dimensions.height;
   }
 
   return (

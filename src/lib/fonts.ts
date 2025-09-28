@@ -1,4 +1,4 @@
-import { Open_Sans, Anton } from "next/font/google";
+import { Open_Sans, Bebas_Neue } from "next/font/google";
 
 export const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -8,10 +8,10 @@ export const openSans = Open_Sans({
   weight: ["300", "400", "600", "700"], // Common weights
 });
 
-export const anton = Anton({
-  variable: "--font-anton",
+export const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas-neue",
   subsets: ["latin"],
   display: "swap", // Font loading optimization
   preload: true, // Preload for better performance
-  weight: "400", // Anton only has 400 weight
+  weight: "400", // Bebas Neue only has 400 weight
 });

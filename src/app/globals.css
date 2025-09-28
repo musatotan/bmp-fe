@@ -10,7 +10,7 @@
   --brand-error: #dc3545;
 
   --font-sans: var(--font-open-sans);
-  --font-display: var(--font-anton);
+  --font-display: var(--font-bebas-neue);
 }
 
 /* Brand Colors for Tailwind - bg-brand-green format */
@@ -24,7 +24,7 @@
 
   /* Font Families for Tailwind */
   --font-family-sans: var(--font-open-sans), sans-serif;
-  --font-family-display: var(--font-anton), serif;
+  --font-family-display: var(--font-bebas-neue), serif;
 }
 
 body {
