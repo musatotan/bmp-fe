@@ -42,39 +42,29 @@ export const useSubmissions = (
   const { debouncedValue: debouncedSearchTerm, isPending: isSearchPending } =
     useDebounce(currentSearch, 1000);
 
-  // RTK Query hooks
+  // RTK Query for current page
   const {
     data,
     isLoading: isInitialLoading,
     isFetching,
     error,
     refetch: queryRefetch,
-  } = useGetSubmissionsQuery(
-    {
-      search: debouncedSearchTerm,
-      page: currentPage,
-      limit: initialLimit,
-    },
-    {
-      // Cache-first strategy - instant for repeated searches
-      refetchOnMountOrArgChange: false,
-      // Skip if we have no search term on initial load
-      skip: false,
-    }
-  );
+  } = useGetSubmissionsQuery({
+    search: debouncedSearchTerm,
+    page: currentPage,
+    limit: initialLimit,
+  });
 
   const [createSubmission] = useCreateSubmissionMutation();
 
-  // Update search loading state based on debounce pending
+  // Update search loading state
   useEffect(() => {
     dispatch(setIsSearching(isSearchPending));
   }, [isSearchPending, dispatch]);
 
   // Update loading more state
   useEffect(() => {
-    if (currentPage > 1) {
-      dispatch(setIsLoadingMore(isFetching));
-    }
+    dispatch(setIsLoadingMore(currentPage > 1 && isFetching));
   }, [isFetching, currentPage, dispatch]);
 
   // Handlers
@@ -89,15 +79,14 @@ export const useSubmissions = (
     if (!isLoadingMore && data?.pagination.hasMore) {
       dispatch(setCurrentPage(currentPage + 1));
     }
-  }, [isLoadingMore, data?.pagination.hasMore, currentPage, dispatch]);
+  }, [isLoadingMore, data?.pagination, currentPage, dispatch]);
 
   const refetch = useCallback(() => {
-    // Reset to first page and refetch
     dispatch(setCurrentPage(1));
     queryRefetch();
   }, [dispatch, queryRefetch]);
 
-  // Compute loading states
+  // Loading states
   const loading = {
     initial: isInitialLoading && currentPage === 1,
     more: isLoadingMore,

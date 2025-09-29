@@ -23,30 +23,43 @@ export const submissionsApi = createApi({
         return `submissions?${params}`;
       },
 
-      // 🎯 SMART CACHING STRATEGY
+      // Cache by search term only (ignore page for pagination merging)
       serializeQueryArgs: ({ queryArgs }) => {
         const { search } = queryArgs;
-        // Cache by search term only - ignore page for caching
-        return `search:${search || "all"}`;
+        return `submissions-${search || "all"}`;
       },
 
-      // Merge new pages with existing data for pagination
+      // Merge pages together for infinite scroll
       merge: (currentCache, newItems, { arg }) => {
-        if (arg.page === 1) {
-          // Reset cache on new search or first page
+        const { page } = arg;
+
+        if (!currentCache || page === 1) {
           return newItems;
-        } else {
-          // Append new page data for load more functionality
-          return {
-            ...newItems,
-            data: [...(currentCache?.data || []), ...newItems.data],
-          };
         }
+
+        // Combine data arrays
+        const mergedData = [
+          ...(currentCache.data || []),
+          ...(newItems.data || []),
+        ];
+
+        // Remove duplicates by ID
+        const uniqueData = mergedData.filter(
+          (item, index, arr) => arr.findIndex((i) => i.id === item.id) === index
+        );
+
+        return {
+          ...newItems,
+          data: uniqueData,
+        };
       },
 
-      // Force refetch when search term changes
+      // Force refetch when search changes OR page increases
       forceRefetch({ currentArg, previousArg }) {
-        return currentArg?.search !== previousArg?.search;
+        const searchChanged = currentArg?.search !== previousArg?.search;
+        const pageIncreased =
+          (currentArg?.page || 1) > (previousArg?.page || 1);
+        return searchChanged || pageIncreased;
       },
 
       // Cache for 5 minutes
