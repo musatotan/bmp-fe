@@ -99,8 +99,9 @@ export const RegisterFormRenderer: React.FC<RegisterFormRendererProps> = ({
         className="w-full font-semibold"
         loading={isSubmitting}
         disabled={isSubmitting}
+        data-testid="submit-button"
       >
-        Register →
+        {isSubmitting ? "Submitting..." : "Register →"}
       </Button>
     </>
   );

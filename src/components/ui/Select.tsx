@@ -287,7 +287,11 @@ export const Select = React.forwardRef<HTMLInputElement, SelectProps>(
             placeholder={placeholder}
             disabled={disabled}
             onChange={handleInputChange}
-            onBlur={onBlur}
+            onBlur={(e) => {
+              // Close dropdown on blur unless clicking inside dropdown
+              setTimeout(() => setIsOpen(false), 150);
+              onBlur?.(e);
+            }}
             onKeyDown={handleKeyDown}
             className={selectVariants({
               variant: resolvedVariant,
@@ -298,6 +302,7 @@ export const Select = React.forwardRef<HTMLInputElement, SelectProps>(
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             aria-controls={`${selectId}-listbox`}
+            data-testid={props.name ? `${props.name}-input` : undefined}
             aria-describedby=""
             aria-invalid={error ? "true" : "false"}
             autoComplete="off"
@@ -324,7 +329,9 @@ export const Select = React.forwardRef<HTMLInputElement, SelectProps>(
                   const currentValue = inputRef.current?.value || "";
                   return (
                     <div
-                      key={option.value}
+                      key={`${option.value}-${index}-${
+                        option.isCustom ? "custom" : "option"
+                      }`}
                       className={twMerge(
                         optionVariants({
                           variant:

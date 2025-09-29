@@ -25,13 +25,13 @@ interface NavHeaderProps {
 const defaultTabs: NavTab[] = [
   {
     label: "For business",
-    href: "/business",
-    isActive: (pathname) => pathname === "/business" || pathname === "/",
+    href: "/", // Changed to root for this case study
+    isActive: () => true, // Always active for this case study
   },
   {
     label: "For drivers",
-    href: "/drivers",
-    isActive: (pathname) => pathname === "/drivers",
+    href: "#", // Changed to root for this case study
+    isActive: () => false, // Always inactive for this case study
   },
 ];
 
@@ -39,7 +39,7 @@ function NavHeader({
   tabs = defaultTabs,
   logoText = "for business",
   partnerLoginText = "Partner Login",
-  partnerLoginHref = "/partner-login",
+  partnerLoginHref = "#",
   registerText = "Register",
   registerHref = "/register",
   showPartnerLogin = true,

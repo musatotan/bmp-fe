@@ -1,0 +1,94 @@
+{
+  "mockSubmissions": [
+    {
+      "id": "1",
+      "name": "John Smith",
+      "company": "Tech Solutions Ltd",
+      "mobile_phone": "07123456789",
+      "email_address": "john@techsolutions.com",
+      "postcode": "SW1A 1AA",
+      "pay_later": true,
+      "pay_now": false,
+      "submitted_at": "2024-01-15T10:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "name": "Sarah Johnson",
+      "company": "Digital Marketing Corp",
+      "mobile_phone": "07987654321",
+      "email_address": "sarah@digitalmarketing.com",
+      "postcode": "M1 2AB",
+      "pay_later": false,
+      "pay_now": true,
+      "submitted_at": "2024-01-14T14:45:00.000Z"
+    },
+    {
+      "id": "3",
+      "name": "Mike Wilson",
+      "company": "Wilson Automotive",
+      "mobile_phone": "07555123456",
+      "email_address": "mike@wilsonauto.co.uk",
+      "postcode": "B1 1AA",
+      "pay_later": true,
+      "pay_now": true,
+      "submitted_at": "2024-01-13T09:15:00.000Z"
+    },
+    {
+      "id": "4",
+      "name": "Emma Brown",
+      "company": "Brown & Associates",
+      "mobile_phone": "07444987654",
+      "email_address": "emma@brownassociates.com",
+      "postcode": "LS1 3AA",
+      "pay_later": false,
+      "pay_now": true,
+      "submitted_at": "2024-01-12T16:20:00.000Z"
+    },
+    {
+      "id": "5",
+      "name": "David Taylor",
+      "company": "Taylor Construction Ltd",
+      "mobile_phone": "07333456789",
+      "email_address": "david@taylorconstruction.co.uk",
+      "postcode": "NE1 4AA",
+      "pay_later": true,
+      "pay_now": false,
+      "submitted_at": "2024-01-11T11:30:00.000Z"
+    }
+  ],
+  "searchResults": {
+    "johnSearch": [
+      {
+        "id": "1",
+        "name": "John Smith",
+        "company": "Tech Solutions Ltd",
+        "mobile_phone": "07123456789",
+        "email_address": "john@techsolutions.com",
+        "postcode": "SW1A 1AA",
+        "pay_later": true,
+        "pay_now": false,
+        "submitted_at": "2024-01-15T10:30:00.000Z"
+      }
+    ],
+    "techSearch": [
+      {
+        "id": "1",
+        "name": "John Smith",
+        "company": "Tech Solutions Ltd",
+        "mobile_phone": "07123456789",
+        "email_address": "john@techsolutions.com",
+        "postcode": "SW1A 1AA",
+        "pay_later": true,
+        "pay_now": false,
+        "submitted_at": "2024-01-15T10:30:00.000Z"
+      }
+    ]
+  },
+  "pagination": {
+    "page": 1,
+    "limit": 5,
+    "total": 15,
+    "totalPages": 3,
+    "hasMore": true
+  }
+}

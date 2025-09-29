@@ -48,6 +48,7 @@ interface InputProps
   successMessage?: string;
   helperText?: string;
   icon?: LucideIcon;
+  isLoading?: boolean;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -61,6 +62,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       successMessage,
       helperText,
       icon,
+      isLoading,
       className,
       variant,
       size,
@@ -80,8 +82,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ? "success"
       : variant || "default";
     const showStateIcon = error || success;
+    const showSpinner = isLoading && !error && !success;
     const resolvedHasIcon =
-      hasIcon !== undefined ? hasIcon : !!icon || showStateIcon;
+      hasIcon !== undefined ? hasIcon : !!icon || showStateIcon || showSpinner;
 
     return (
       <div className={twMerge("space-y-2", className)}>
@@ -104,6 +107,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={inputId}
+            data-testid={props.name ? `${props.name}-input` : undefined}
             className={inputVariants({
               variant: resolvedVariant,
               size,
@@ -116,7 +120,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
 
-          {/* State icons (error/success) */}
+          {/* State icons (error/success/loading) */}
           {showStateIcon && (
             <div className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5">
               {error ? (
@@ -126,11 +130,26 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               )}
             </div>
           )}
+
+          {/* Loading spinner */}
+          {showSpinner && (
+            <div
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5"
+              data-testid="search-loading"
+            >
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-brand-blue"></div>
+            </div>
+          )}
         </div>
 
         {/* Messages */}
         {error && (
-          <Message variant="error" size={size} id={errorId}>
+          <Message
+            variant="error"
+            size={size}
+            id={errorId}
+            data-testid={props.name ? `${props.name}-error` : undefined}
+          >
             {error}
           </Message>
         )}

@@ -86,6 +86,7 @@ export const FormField = <
           control={control}
           render={({ field }) => (
             <Select
+              name={name}
               placeholder={placeholder}
               options={options}
               defaultValue={field.value as string}
@@ -99,7 +100,12 @@ export const FormField = <
           )}
         />
         {error && (
-          <div className="text-sm text-red-500 mt-1">{error.message}</div>
+          <div
+            className="text-sm text-red-500 mt-1"
+            data-testid={`${name}-error`}
+          >
+            {error.message}
+          </div>
         )}
       </div>
     );

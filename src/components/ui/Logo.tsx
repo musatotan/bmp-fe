@@ -34,7 +34,11 @@ export const Logo: React.FC<LogoProps & { size?: LogoSize | number }> = ({
     width = Math.round((height * 111) / 28);
   } else if (size === "full") {
     return (
-      <div className={clsx("relative", className)} {...props}>
+      <div
+        className={clsx("relative", className)}
+        data-testid="logo"
+        {...props}
+      >
         <Image
           src="/icons/logo.svg"
           alt="BMP Logo"
@@ -58,6 +62,7 @@ export const Logo: React.FC<LogoProps & { size?: LogoSize | number }> = ({
       height={height}
       priority={priority}
       className={clsx("h-auto", className)}
+      data-testid="logo"
       {...props}
     />
   );

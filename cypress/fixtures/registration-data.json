@@ -1,0 +1,56 @@
+{
+  "validRegistration": {
+    "name": "John Smith",
+    "company": "Test Company Ltd",
+    "mobile_phone": "07123456789",
+    "email_address": "john.smith@testcompany.com",
+    "postcode": "SW1A 1AA",
+    "pay_later": true,
+    "pay_now": false
+  },
+  "validRegistrationBothServices": {
+    "name": "Jane Doe",
+    "company": "Another Company Ltd",
+    "mobile_phone": "07987654321",
+    "email_address": "jane.doe@anothercompany.com",
+    "postcode": "M1 1AA",
+    "pay_later": true,
+    "pay_now": true
+  },
+  "invalidEmail": {
+    "name": "Invalid User",
+    "company": "Invalid Corp",
+    "mobile_phone": "07123456789",
+    "email_address": "invalid-email",
+    "postcode": "SW1A 1AA",
+    "pay_later": true,
+    "pay_now": false
+  },
+  "invalidMobile": {
+    "name": "Invalid Mobile User",
+    "company": "Mobile Corp",
+    "mobile_phone": "123456",
+    "email_address": "user@mobile.com",
+    "postcode": "SW1A 1AA",
+    "pay_later": true,
+    "pay_now": false
+  },
+  "noServices": {
+    "name": "No Services User",
+    "company": "No Services Corp",
+    "mobile_phone": "07123456789",
+    "email_address": "user@noservices.com",
+    "postcode": "SW1A 1AA",
+    "pay_later": false,
+    "pay_now": false
+  },
+  "emptyRequired": {
+    "name": "",
+    "company": "",
+    "mobile_phone": "",
+    "email_address": "",
+    "postcode": "",
+    "pay_later": false,
+    "pay_now": false
+  }
+}

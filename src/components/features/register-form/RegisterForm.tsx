@@ -10,6 +10,7 @@ import Link from "next/link";
 import { registerSchema, defaultFormValues } from "./register-form.schema";
 import { RegisterFormProps, RegisterFormData } from "./register-form.types";
 import { RegisterFormRenderer } from "./RegisterFormRenderer";
+import { useAutoScroll } from "@/hooks/useAutoScroll";
 
 // Form card variants
 const formCardVariants = cva(
@@ -33,9 +34,16 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
   title = "Join our network",
   subtitle = "Free to join, no monthly fees",
   onSubmit,
-  loginUrl = "/login",
+  loginUrl = "#",
   className,
 }) => {
+  // Auto-scroll hook - will scroll to focused inputs with 300px offset
+  const formRef = useAutoScroll<HTMLDivElement>({
+    offset: 300,
+    delay: 300,
+    behavior: "smooth",
+  });
+
   // React Hook Form setup with Zod validation
   const {
     register,
@@ -65,7 +73,11 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
   };
 
   return (
-    <div className={twMerge(formCardVariants(), className)}>
+    <div
+      ref={formRef}
+      className={twMerge(formCardVariants(), className)}
+      data-testid="registration-form"
+    >
       {/* Header */}
       <div className={headerVariants()}>
         <h1 className="text-2xl font-bold">{title}</h1>
@@ -85,7 +97,11 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
       {/* Login Link */}
       <div className="text-center text-lg">
         <span>Already registered? </span>
-        <Link href={loginUrl} className="text-brand-green transition-colors">
+        <Link
+          href={loginUrl}
+          className="text-brand-green transition-colors"
+          data-testid="login-link"
+        >
           Login
         </Link>
       </div>

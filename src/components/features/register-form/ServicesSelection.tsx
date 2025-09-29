@@ -44,8 +44,8 @@ export const ServicesSelection: React.FC<ServicesSelectionProps> = ({
   const hasAnyServiceSelected = serviceValues?.some(Boolean) ?? false;
   const shouldShowError = error && !hasAnyServiceSelected;
   return (
-    <div className="space-y-3">
-      <div className="space-y-1">
+    <fieldset className="space-y-3">
+      <legend className="space-y-1">
         <Label
           htmlFor="services"
           className="flex items-center gap-2"
@@ -56,7 +56,7 @@ export const ServicesSelection: React.FC<ServicesSelectionProps> = ({
         <p className="text-sm text-gray-600">
           Select the services you are interested in offering your customers
         </p>
-      </div>
+      </legend>
 
       <div className="flex gap-4">
         {SERVICES_CONFIG.map(({ name, label }) => (
@@ -66,6 +66,7 @@ export const ServicesSelection: React.FC<ServicesSelectionProps> = ({
             control={control}
             render={({ field }) => (
               <CheckboxButton
+                name={name}
                 label={label}
                 checked={Boolean(field.value)}
                 onCheckedChange={field.onChange}
@@ -78,8 +79,13 @@ export const ServicesSelection: React.FC<ServicesSelectionProps> = ({
 
       {/* Services validation error */}
       {shouldShowError && (
-        <p className="text-sm text-brand-error mt-1">{error.message}</p>
+        <p
+          className="text-sm text-brand-error mt-1"
+          data-testid="services-error"
+        >
+          {error.message}
+        </p>
       )}
-    </div>
+    </fieldset>
   );
 };

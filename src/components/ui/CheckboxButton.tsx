@@ -112,6 +112,7 @@ export const CheckboxButton = React.forwardRef<
           onChange={handleChange}
           className="sr-only" // Hidden but accessible
           aria-describedby={error ? `${checkboxId}-error` : undefined}
+          data-testid={props.name ? `${props.name}-checkbox` : undefined}
           {...props}
         />
 

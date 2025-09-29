@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import "./globals.css";
 import { bebasNeue, openSans } from "@/lib/fonts";
-import { NavHeader } from "@/components/features/NavHeader";
+import { ClientProviders } from "./providers";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Bumper Partner Registration",
   description: "Register to become a Bumper partner",
 };
@@ -18,8 +17,7 @@ export default function RootLayout({
       <body
         className={`${openSans.variable} ${bebasNeue.variable} antialiased overflow-x-hidden`}
       >
-        <NavHeader />
-        <main className="relative z-10">{children}</main>
+        <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
   );
